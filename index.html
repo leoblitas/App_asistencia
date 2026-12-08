@@ -3,47 +3,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Asistencia</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#1f5f4a">
+<meta name="theme-color" content="#dbe5fb"><meta name="color-scheme" content="light only">
 <style>
-:root{--bg:#eef1ee;--s:#fff;--ink:#15211c;--mut:#5b6b63;--ac:#1f5f4a;--onac:#fff;--acs:#dcebe4;--warn:#9a6700;--err:#b3261e;--ln:#cfd8d2}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--s:#17221c;--ink:#e6efe9;--mut:#9bb0a5;--ac:#5fc79d;--onac:#0b1a13;--acs:#1d3a2e;--warn:#e0b04a;--err:#ff8a80;--ln:#2a3a31}}
+:root{color-scheme:light;--bg:#f5f7fb;--s:#fff;--ink:#2b3445;--mut:#6b7689;--ac:#b5e2d3;--onac:#1f3d36;--acs:#e6f5ef;--hd:#dbe5fb;--sky:#a9cdee;--ok:#2f8f6b;--warn:#f7d2b3;--warnt:#a85f17;--err:#c0392b;--ln:#dfe5ee}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(270px + env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}
-button{border:1px solid var(--ln);background:var(--s);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--ac);color:var(--onac)}
-header h1{font-size:19px;margin:0 auto 0 0;font-weight:650;letter-spacing:.2px}
-header button{background:transparent;color:inherit;border-color:#fff5;padding:6px 11px;min-height:40px}
-header .chip{display:flex;align-items:center;gap:6px;border:1px solid #fff5;border-radius:10px;padding:2px 8px}
-.chip input{background:transparent;border:0;color:inherit;font-size:16px;min-height:36px}
+button{border:1px solid var(--ln);background:var(--s);border-radius:12px;padding:12px 18px;min-height:58px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #5b8fc7;outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--hd);color:var(--ink)}
+header h1{font-size:23px;margin:0 auto 0 0;font-weight:650;letter-spacing:.2px}
+header button{background:#ffffffaa;color:inherit;border-color:#ffffffdd;padding:6px 14px;min-height:52px;font-size:22px}
+header .chip{display:flex;align-items:center;gap:6px;border:1px solid #ffffffdd;background:#ffffffaa;border-radius:10px;padding:2px 8px}
+.chip input{background:transparent;border:0;color:inherit;font-size:19px;min-height:46px}
 .chip b{min-width:1.2em;text-align:center}
-#sync.pend{background:var(--warn);color:#fff}
+#sync.pend{background:var(--warn);color:var(--warnt)}
 main{max-width:980px;margin:0 auto;padding:14px;display:grid;gap:14px}
 .row{display:flex;gap:8px}
-#q{flex:1;min-width:0;font-size:20px;padding:14px;border-radius:12px;border:2px solid var(--ac);background:var(--s)}
+#q{flex:1;min-width:0;font-size:24px;padding:18px 16px;border-radius:14px;border:2px solid var(--sky);background:var(--s)}
 .plus{display:flex;align-items:center;gap:4px}
-.plus button{min-width:46px;padding:10px}
+.plus button{min-width:62px;min-height:66px;padding:10px;font-size:26px}
 #mas{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
-#val{min-width:2.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#val{min-width:2.2em;font-size:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 #res{display:grid;gap:6px;margin-top:10px}
-#res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:18px;min-height:54px}
+#res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:23px;min-height:72px;padding:12px 18px}
 #res i{font-style:normal;min-width:2.4em;color:var(--mut);font-variant-numeric:tabular-nums}
-.hint{color:var(--mut);margin:6px 2px}
-aside{position:fixed;left:0;right:0;bottom:0;background:var(--s);border-top:2px solid var(--ac);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.hint{color:var(--mut);margin:6px 2px;font-size:19px}
+aside{position:fixed;left:0;right:0;bottom:0;background:var(--s);border-top:2px solid var(--sky);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 aside h2{display:none}
-#st{list-style:none;margin:0 0 6px;padding:0;font-size:15px}
+#st{list-style:none;margin:0 0 6px;padding:0;font-size:19px}
 #st li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
-#st span{width:1.3em}.ok span{color:var(--ac)}.err{color:var(--err)}.off,.wait{color:var(--warn)}.del{color:var(--mut)}
+#st span{width:1.3em}.ok span{color:var(--ok)}.err{color:var(--err)}.off,.wait{color:var(--warnt)}.del{color:var(--mut)}
 #st small{margin-left:auto}
-#rev{width:100%;min-height:40px;padding:6px}
-dialog{border:1px solid var(--ln);border-radius:14px;background:var(--s);color:var(--ink);max-width:min(92vw,420px);padding:18px}
+#rev{width:100%;min-height:56px;padding:8px;font-size:20px;background:var(--ac);border-color:var(--ac);color:var(--onac)}
+#res button:active{background:var(--acs)}
+#cnt{font-size:21px;margin-bottom:4px}#cnt b{font-size:27px}
+#toast{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:18px;z-index:9}#toast.on{opacity:1}
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--s);color:var(--ink);max-width:min(94vw,460px);padding:20px;font-size:20px}
 dialog::backdrop{background:#0008}
-#dbtn{display:grid;gap:8px;margin-top:12px}
+#dbtn{display:grid;gap:10px;margin-top:12px}
 #rvl{display:grid;gap:6px;max-height:60vh;overflow:auto;margin:10px 0}
 #rvl button{display:flex;justify-content:space-between}
 @media(min-width:720px){
- main{grid-template-columns:1fr 280px;align-items:start}
+ main{grid-template-columns:1fr 340px;align-items:start}
  aside{position:static;border:1px solid var(--ln);border-radius:14px}
  body{padding-bottom:24px} aside h2{display:block;font-size:16px;margin:4px 0 8px}
 }
@@ -51,7 +53,7 @@ dialog::backdrop{background:#0008}
 <header>
  <h1>Asistencia</h1>
  <label class="chip"><input type="date" id="fecha" aria-label="Fecha de la clase"><b id="tipo"></b></label>
- <button id="sync">●</button><button id="ref" title="Actualizar lista de alumnos">↻</button><button id="cfg" title="Ajustes">⚙</button>
+ <button id="sync">●</button><button id="ref">↻ Actualizar</button><button id="cfg" title="Ajustes">⚙</button>
 </header>
 <main>
  <section>
@@ -61,8 +63,9 @@ dialog::backdrop{background:#0008}
   </div>
   <div id="res"></div>
  </section>
- <aside><h2>Registrados</h2><ul id="st"></ul><button id="rev">Revisar y corregir</button></aside>
+ <aside><h2>Registrados</h2><div id="cnt"></div><ul id="st"></ul><button id="rev">Revisar y corregir</button></aside>
 </main>
+<div id="toast"></div>
 <dialog id="dlg"><p id="dmsg"></p><div id="dbtn"></div></dialog>
 <dialog id="rv"><strong>Corregir asistencias</strong><div id="rvl"></div><button id="rvx">Cerrar</button></dialog>
 <script>
@@ -103,7 +106,7 @@ function head(){$('#tipo').textContent=info&&info.estado==='ok'?(info.tipo||'–
 function paint(){
  const L=Object.values(log[date]||{}).sort((a,b)=>b.ts-a.ts);
  $('#st').innerHTML=L.slice(0,4).map(e=>`<li class="${e.st}"><span>${{wait:'…',ok:'✔',off:'⏳',err:'⚠',del:'✖'}[e.st]}</span>${esc(e.name)} <b>×${e.value}</b>${e.msg?`<small>${esc(e.msg)}</small>`:''}</li>`).join('')||'<li class="hint">Aún no hay registros</li>';
- $('#val').textContent='×'+val;$('#rev').textContent=`Revisar y corregir (${L.length})`;
+ $('#val').textContent='×'+val;{const n=L.filter(e=>e.value>0&&e.st!=='err'&&e.st!=='del').length;$('#cnt').innerHTML=`<b>${n}</b> de ${S.length} presentes`}$('#rev').textContent=`Revisar y corregir (${L.length})`;
  $('#sync').className=q.length?'pend':'';$('#sync').title=q.length?q.length+' pendientes':'Todo sincronizado'}
 function results(){
  const t=$('#q').value,r=t.trim()?find(t):[],R=$('#res');
@@ -158,20 +161,25 @@ function setup(){
  const u=prompt('Pega la URL de la aplicación web (termina en /exec)',cfg.url||'');if(!u)return;
  const k=prompt('Clave secreta (la misma del script)',cfg.key||'');if(k===null)return;
  cfg={url:u.trim(),key:k.trim()};LS.cfg=JSON.stringify(cfg);init()}
-async function init(){
- if(!cfg.url)return setup();
+let last=0;
+async function init(manual,quiet){
+ if(!cfg.url)return quiet?0:setup();
  try{const r=await api({a:'init',date});if(!r.ok)throw Error(r.error);
-  S=r.alumnos;info=r.info;save();head();results();
-  if(info&&info.estado!=='ok')await asegurarFecha(date)}
- catch(e){if(e instanceof TypeError&&S.length)return;await ask('No se pudo leer la hoja: '+esc(e.message||e),[['Entendido',1]])}}
+  S=r.alumnos;info=r.info;last=Date.now();save();head();results();paint();
+  if(manual===true)toast('Lista actualizada: '+S.length+' alumnos');
+  if(!quiet&&info&&info.estado!=='ok')await asegurarFecha(date)}
+ catch(e){if(e instanceof TypeError&&S.length){if(manual===true)toast('Sin conexión: se usa la lista guardada');return}
+  if(!quiet)await ask('No se pudo leer la hoja: '+esc(e.message||e),[['Entendido',1]])}}
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(x.t);x.t=setTimeout(()=>x.classList.remove('on'),2800)}
 
 $('#q').addEventListener('input',results);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find($('#q').value);if(r.length===1)reg(r[0])}});
 $('#mas').onclick=()=>{val=Math.min(val+1,9);paint()};$('#menos').onclick=()=>{val=Math.max(val-1,1);paint()};
 document.querySelectorAll('.plus button,#res').forEach(x=>x.addEventListener('pointerdown',e=>e.preventDefault()));
 $('#fecha').value=date;$('#fecha').onchange=async e=>{date=e.target.value||iso();info=null;head();paint();try{await asegurarFecha(date)}catch(x){}};
-$('#rev').onclick=rv;$('#rvx').onclick=()=>$('#rv').close();$('#cfg').onclick=setup;$('#ref').onclick=init;$('#sync').onclick=pump;
+$('#rev').onclick=rv;$('#rvx').onclick=()=>$('#rv').close();$('#cfg').onclick=setup;$('#ref').onclick=()=>init(true);$('#sync').onclick=pump;
 addEventListener('online',pump);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>30000)init(false,true)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 paint();results();init();pump();
 </script></body></html>
