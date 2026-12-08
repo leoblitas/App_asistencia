@@ -7,6 +7,7 @@
 <style>
 :root{color-scheme:light;--bg:#f5f7fb;--s:#fff;--ink:#2b3445;--mut:#6b7689;--ac:#b5e2d3;--onac:#1f3d36;--acs:#e6f5ef;--hd:#dbe5fb;--sky:#a9cdee;--ok:#2f8f6b;--warn:#f7d2b3;--warnt:#a85f17;--err:#c0392b;--ln:#dfe5ee}
 *{box-sizing:border-box}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(270px + env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}
 button{border:1px solid var(--ln);background:var(--s);border-radius:12px;padding:12px 18px;min-height:58px;cursor:pointer}
@@ -18,14 +19,15 @@ header .chip{display:flex;align-items:center;gap:6px;border:1px solid #ffffffdd;
 .chip input{background:transparent;border:0;color:inherit;font-size:19px;min-height:46px}
 .chip b{min-width:1.2em;text-align:center}
 #sync.pend{background:var(--warn);color:var(--warnt)}
-main{max-width:980px;margin:0 auto;padding:14px;display:grid;gap:14px}
-.row{display:flex;gap:8px}
-#q{flex:1;min-width:0;font-size:24px;padding:18px 16px;border-radius:14px;border:2px solid var(--sky);background:var(--s)}
-.plus{display:flex;align-items:center;gap:4px}
+main{max-width:980px;margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+main>*{min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:1 1 230px;min-width:0;font-size:24px;padding:18px 16px;border-radius:14px;border:2px solid var(--sky);background:var(--s)}
+.plus{display:flex;align-items:center;gap:4px;margin-left:auto}
 .plus button{min-width:62px;min-height:66px;padding:10px;font-size:26px}
 #mas{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
 #val{min-width:2.2em;font-size:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-#res{display:grid;gap:6px;margin-top:10px}
+#res{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:10px}
 #res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:23px;min-height:72px;padding:12px 18px}
 #res i{font-style:normal;min-width:2.4em;color:var(--mut);font-variant-numeric:tabular-nums}
 .hint{color:var(--mut);margin:6px 2px;font-size:19px}
@@ -45,7 +47,7 @@ dialog::backdrop{background:#0008}
 #rvl{display:grid;gap:6px;max-height:60vh;overflow:auto;margin:10px 0}
 #rvl button{display:flex;justify-content:space-between}
 @media(min-width:720px){
- main{grid-template-columns:1fr 340px;align-items:start}
+ main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
  aside{position:static;border:1px solid var(--ln);border-radius:14px}
  body{padding-bottom:24px} aside h2{display:block;font-size:16px;margin:4px 0 8px}
 }
