@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asistencia</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1f5f4a">
+<style>
+:root{--bg:#eef1ee;--s:#fff;--ink:#15211c;--mut:#5b6b63;--ac:#1f5f4a;--onac:#fff;--acs:#dcebe4;--warn:#9a6700;--err:#b3261e;--ln:#cfd8d2}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1713;--s:#17221c;--ink:#e6efe9;--mut:#9bb0a5;--ac:#5fc79d;--onac:#0b1a13;--acs:#1d3a2e;--warn:#e0b04a;--err:#ff8a80;--ln:#2a3a31}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--ln);background:var(--s);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--ac);color:var(--onac)}
+header h1{font-size:19px;margin:0 auto 0 0;font-weight:650;letter-spacing:.2px}
+header button{background:transparent;color:inherit;border-color:#fff5;padding:6px 11px;min-height:40px}
+header .chip{display:flex;align-items:center;gap:6px;border:1px solid #fff5;border-radius:10px;padding:2px 8px}
+.chip input{background:transparent;border:0;color:inherit;font-size:16px;min-height:36px}
+.chip b{min-width:1.2em;text-align:center}
+#sync.pend{background:var(--warn);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px;display:grid;gap:14px}
+.row{display:flex;gap:8px}
+#q{flex:1;min-width:0;font-size:20px;padding:14px;border-radius:12px;border:2px solid var(--ac);background:var(--s)}
+.plus{display:flex;align-items:center;gap:4px}
+.plus button{min-width:46px;padding:10px}
+#mas{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
+#val{min-width:2.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#res{display:grid;gap:6px;margin-top:10px}
+#res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:18px;min-height:54px}
+#res i{font-style:normal;min-width:2.4em;color:var(--mut);font-variant-numeric:tabular-nums}
+.hint{color:var(--mut);margin:6px 2px}
+aside{position:fixed;left:0;right:0;bottom:0;background:var(--s);border-top:2px solid var(--ac);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+aside h2{display:none}
+#st{list-style:none;margin:0 0 6px;padding:0;font-size:15px}
+#st li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
+#st span{width:1.3em}.ok span{color:var(--ac)}.err{color:var(--err)}.off,.wait{color:var(--warn)}.del{color:var(--mut)}
+#st small{margin-left:auto}
+#rev{width:100%;min-height:40px;padding:6px}
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--s);color:var(--ink);max-width:min(92vw,420px);padding:18px}
+dialog::backdrop{background:#0008}
+#dbtn{display:grid;gap:8px;margin-top:12px}
+#rvl{display:grid;gap:6px;max-height:60vh;overflow:auto;margin:10px 0}
+#rvl button{display:flex;justify-content:space-between}
+@media(min-width:720px){
+ main{grid-template-columns:1fr 280px;align-items:start}
+ aside{position:static;border:1px solid var(--ln);border-radius:14px}
+ body{padding-bottom:24px} aside h2{display:block;font-size:16px;margin:4px 0 8px}
+}
+</style></head><body>
+<header>
+ <h1>Asistencia</h1>
+ <label class="chip"><input type="date" id="fecha" aria-label="Fecha de la clase"><b id="tipo"></b></label>
+ <button id="sync">●</button><button id="ref" title="Actualizar lista de alumnos">↻</button><button id="cfg" title="Ajustes">⚙</button>
+</header>
+<main>
+ <section>
+  <div class="row">
+   <input id="q" type="search" placeholder="Nombre, apellido o código" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+   <div class="plus"><button id="menos" aria-label="Quitar uno">−</button><button id="mas">+1</button><output id="val">×1</output></div>
+  </div>
+  <div id="res"></div>
+ </section>
+ <aside><h2>Registrados</h2><ul id="st"></ul><button id="rev">Revisar y corregir</button></aside>
+</main>
+<dialog id="dlg"><p id="dmsg"></p><div id="dbtn"></div></dialog>
+<dialog id="rv"><strong>Corregir asistencias</strong><div id="rvl"></div><button id="rvx">Cerrar</button></dialog>
+<script>
+const $=s=>document.querySelector(s),LS=localStorage,J=k=>JSON.parse(LS[k]||'null');
+const iso=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let cfg=J('cfg')||{},S=J('S')||[],log=J('log')||{},q=J('q')||[],val=1,date=iso(),info=null,busy=false;
+const save=()=>{LS.S=JSON.stringify(S);LS.log=JSON.stringify(log);LS.q=JSON.stringify(q)};
+async function api(b){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,key:cfg.key})});return r.json()}
+
+/*S*/
+const N=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const fon=s=>s.replace(/ll/g,'y').replace(/qu/g,'k').replace(/c(?=[ei])/g,'s').replace(/z/g,'s').replace(/c/g,'k').replace(/v/g,'b').replace(/h/g,'').replace(/g(?=[ei])/g,'j').replace(/w/g,'u');
+function dl(a,b){const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+function tok(t,w){
+ if(w==t)return 100;if(w.startsWith(t))return 90;if(t.length>=3&&w.includes(t))return 60;
+ let m=0;if(t.length>=2&&fon(w).startsWith(fon(t)))m=65;
+ const tol=t.length>=7?2:t.length>=4?1:0;
+ if(tol){const d=Math.min(...[-1,0,1].map(k=>dl(t,w.slice(0,t.length+k))));if(d<=tol)m=Math.max(m,72-12*d)}
+ return m}
+function find(txt){
+ const t=N(txt),qs=t.split(' ').filter(Boolean);if(!qs.length)return[];
+ return S.map((s,i)=>{
+  let c=0;if(/^\d+$/.test(t)){const k=String(s.cod);c=k==t?500:k.startsWith(t)?200:0}
+  const ws=N(s.name).split(' ');let n=0;
+  for(const x of qs){const b=Math.max(...ws.map(w=>tok(x,w)));if(!b){n=0;break}n+=b}
+  return[Math.max(c,n),i,s]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,8).map(x=>x[2])}
+/*E*/
+
+function ask(msg,btns){return new Promise(res=>{const d=$('#dlg');$('#dmsg').innerHTML=msg;const b=$('#dbtn');b.innerHTML='';
+ d.addEventListener('close',()=>res(null),{once:true});
+ btns.forEach(([t,v])=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>{d.removeEventListener('close',()=>0);d.close();res(v)};b.append(x)});d.showModal()})}
+
+function head(){$('#tipo').textContent=info&&info.estado==='ok'?(info.tipo||'–'):'⚠'}
+function paint(){
+ const L=Object.values(log[date]||{}).sort((a,b)=>b.ts-a.ts);
+ $('#st').innerHTML=L.slice(0,4).map(e=>`<li class="${e.st}"><span>${{wait:'…',ok:'✔',off:'⏳',err:'⚠',del:'✖'}[e.st]}</span>${esc(e.name)} <b>×${e.value}</b>${e.msg?`<small>${esc(e.msg)}</small>`:''}</li>`).join('')||'<li class="hint">Aún no hay registros</li>';
+ $('#val').textContent='×'+val;$('#rev').textContent=`Revisar y corregir (${L.length})`;
+ $('#sync').className=q.length?'pend':'';$('#sync').title=q.length?q.length+' pendientes':'Todo sincronizado'}
+function results(){
+ const t=$('#q').value,r=t.trim()?find(t):[],R=$('#res');
+ R.innerHTML=r.length?'':`<p class="hint">${t.trim()?'Sin coincidencias':'Escribe un nombre, apellido o código'}</p>`;
+ r.forEach(s=>{const b=document.createElement('button');b.innerHTML=`<i>${esc(s.cod)}</i>${esc(s.name)}`;b.onclick=()=>reg(s);R.append(b)})}
+
+function reg(s){
+ if(!cfg.url)return setup();
+ const L=log[date]=log[date]||{},k=s.cod+'|'+s.name;
+ L[k]={cod:s.cod,name:s.name,value:val,st:'wait',ts:Date.now()};
+ q.push({k,date,req:{a:'mark',cod:s.cod,name:s.name,row:s.row,date,value:val}});
+ val=1;$('#q').value='';results();paint();save();$('#q').focus();pump()}
+
+async function asegurarFecha(d){
+ const r=await api({a:'fecha',date:d}),i=r.info;if(!r.ok){await ask(esc(r.error),[['Entendido',1]]);return false}
+ if(i.estado==='ok'){if(d===date){info=i;head()}return true}
+ const [,m,dd]=d.split('-').map(Number);
+ if(i.estado==='sinMes'){await ask(`La hoja no tiene bloque de <b>${MES[m-1]}</b>. Elige otra fecha.`,[['Entendido',1]]);return false}
+ const t=await ask(`El día <b>${dd} de ${MES[m-1]}</b> no está en la hoja. Se escribirá en la primera columna libre del mes. ¿Cómo fue la clase?`,[['Presencial (P)','P'],['Virtual (V)','V'],['Cancelar',null]]);
+ if(!t)return false;
+ const c=await api({a:'crear',date:d,tipo:t});if(!c.ok){await ask(esc(c.error),[['Entendido',1]]);return false}
+ if(d===date){info=c.info;head()}return true}
+
+async function pump(){
+ if(busy||!q.length)return;busy=true;
+ const o=q[0],e=(log[o.date]||{})[o.k];
+ const fin=(st,msg)=>{if(e){e.st=st;e.msg=msg||''}q.shift();save();paint()};
+ try{
+  const r=await api(o.req);
+  if(!r.ok)fin('err',r.error);
+  else if(r.estado==='ok'){if(e)e.value=r.valor;fin(r.valor>0?'ok':'del')}
+  else if(r.estado==='existe'){
+   const n=o.req.value,c=await ask(`<b>${esc(o.req.name)}</b> ya tiene <b>${r.actual}</b> ese día.`,[[`Reemplazar por ${n}`,'reemplazar'],[`Sumar (${r.actual}+${n} = ${r.actual+n})`,'sumar'],['Dejar como está',null]]);
+   if(c){o.req.modo=c;busy=false;return pump()}
+   if(e)e.value=r.actual;fin('ok')}
+  else{if(await asegurarFecha(o.req.date)){busy=false;return pump()}fin('err','Falta la fecha en la hoja')}
+ }catch(x){if(e)e.st='off';paint();busy=false;setTimeout(pump,6000);return}
+ busy=false;pump()}
+
+function rv(){
+ const L=Object.entries(log[date]||{}).sort((a,b)=>a[1].name.localeCompare(b[1].name)),R=$('#rvl');R.innerHTML='';
+ L.forEach(([k,e])=>{const b=document.createElement('button');b.innerHTML=`<span>${esc(e.name)}</span><b>×${e.value}</b>`;b.onclick=()=>edit(k);R.append(b)});
+ if(!L.length)R.innerHTML='<p class="hint">Nada registrado en esta fecha</p>';
+ if(!$('#rv').open)$('#rv').showModal()}
+function edit(k){
+ const e=log[date][k],n=prompt(`${e.name}: nuevo valor (0 = quitar la asistencia)`,e.value);
+ if(n===null||n.trim()===''||isNaN(n))return;
+ const v=Math.max(0,Math.floor(+n));e.value=v;e.st='wait';e.ts=Date.now();
+ q.push({k,date,req:{a:'mark',cod:e.cod,name:e.name,date,value:v,modo:'reemplazar'}});save();paint();rv();pump()}
+
+function setup(){
+ const u=prompt('Pega la URL de la aplicación web (termina en /exec)',cfg.url||'');if(!u)return;
+ const k=prompt('Clave secreta (la misma del script)',cfg.key||'');if(k===null)return;
+ cfg={url:u.trim(),key:k.trim()};LS.cfg=JSON.stringify(cfg);init()}
+async function init(){
+ if(!cfg.url)return setup();
+ try{const r=await api({a:'init',date});if(!r.ok)throw Error(r.error);
+  S=r.alumnos;info=r.info;save();head();results();
+  if(info&&info.estado!=='ok')await asegurarFecha(date)}
+ catch(e){if(e instanceof TypeError&&S.length)return;await ask('No se pudo leer la hoja: '+esc(e.message||e),[['Entendido',1]])}}
+
+$('#q').addEventListener('input',results);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find($('#q').value);if(r.length===1)reg(r[0])}});
+$('#mas').onclick=()=>{val=Math.min(val+1,9);paint()};$('#menos').onclick=()=>{val=Math.max(val-1,1);paint()};
+document.querySelectorAll('.plus button,#res').forEach(x=>x.addEventListener('pointerdown',e=>e.preventDefault()));
+$('#fecha').value=date;$('#fecha').onchange=async e=>{date=e.target.value||iso();info=null;head();paint();try{await asegurarFecha(date)}catch(x){}};
+$('#rev').onclick=rv;$('#rvx').onclick=()=>$('#rv').close();$('#cfg').onclick=setup;$('#ref').onclick=init;$('#sync').onclick=pump;
+addEventListener('online',pump);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+paint();results();init();pump();
+</script></body></html>
