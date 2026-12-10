@@ -8,40 +8,40 @@
 :root{color-scheme:light;--bg:#f5f7fb;--s:#fff;--ink:#2b3445;--mut:#6b7689;--ac:#b5e2d3;--onac:#1f3d36;--acs:#e6f5ef;--hd:#dbe5fb;--sky:#a9cdee;--ok:#2f8f6b;--warn:#f7d2b3;--warnt:#a85f17;--err:#c0392b;--ln:#dfe5ee}
 *{box-sizing:border-box}
 html{overflow-x:hidden;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(270px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 system-ui,sans-serif;min-height:100dvh;padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 button,input{font:inherit;color:inherit}
-button{border:1px solid var(--ln);background:var(--s);border-radius:12px;padding:12px 18px;min-height:58px;cursor:pointer}
+button{border:1px solid var(--ln);background:var(--s);border-radius:11px;padding:9px 14px;min-height:48px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid #5b8fc7;outline-offset:2px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--hd);color:var(--ink)}
-header h1{font-size:23px;margin:0 auto 0 0;font-weight:650;letter-spacing:.2px}
-header button{background:#ffffffaa;color:inherit;border-color:#ffffffdd;padding:6px 14px;min-height:52px;font-size:22px}
+#mt{flex:1;text-align:left;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br{flex-basis:100%;height:0}
+header button{background:#ffffffaa;color:inherit;border-color:#ffffffdd;padding:4px 12px;min-height:44px;font-size:19px}
 header .chip{display:flex;align-items:center;gap:6px;border:1px solid #ffffffdd;background:#ffffffaa;border-radius:10px;padding:2px 8px}
-.chip input{background:transparent;border:0;color:inherit;font-size:19px;min-height:46px}
+.chip input{background:transparent;border:0;color:inherit;font-size:17px;min-height:40px}
 .chip b{min-width:1.2em;text-align:center}
-#sync.pend{background:var(--warn);color:var(--warnt)}
+#ref.pend{background:var(--warn);color:var(--warnt)}
 main{max-width:980px;margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 main>*{min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-#q{flex:1 1 230px;min-width:0;font-size:24px;padding:18px 16px;border-radius:14px;border:2px solid var(--sky);background:var(--s)}
+#q{flex:1 1 230px;min-width:0;font-size:21px;padding:13px 14px;border-radius:12px;border:2px solid var(--sky);background:var(--s)}
 .plus{display:flex;align-items:center;gap:4px;margin-left:auto}
 .plus button{min-width:62px;min-height:66px;padding:10px;font-size:26px}
 #mas{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
 #val{min-width:2.2em;font-size:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 #res{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:10px}
-#res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:23px;min-height:72px;padding:12px 18px}
+#res button{display:flex;gap:12px;align-items:center;text-align:left;font-size:20px;min-height:60px;padding:8px 14px}
 #res i{font-style:normal;min-width:2.4em;color:var(--mut);font-variant-numeric:tabular-nums}
-.hint{color:var(--mut);margin:6px 2px;font-size:19px}
+.hint{color:var(--mut);margin:6px 2px;font-size:17px}
 aside{position:fixed;left:0;right:0;bottom:0;background:var(--s);border-top:2px solid var(--sky);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
 aside h2{display:none}
-#st{list-style:none;margin:0 0 6px;padding:0;font-size:19px}
+#st{list-style:none;margin:0 0 6px;padding:0;font-size:17px}
 #st li{display:flex;gap:8px;align-items:baseline;padding:2px 0}
 #st span{width:1.3em}.ok span{color:var(--ok)}.err{color:var(--err)}.off,.wait{color:var(--warnt)}.del{color:var(--mut)}
 #st small{margin-left:auto}
-#rev{width:100%;min-height:56px;padding:8px;font-size:20px;background:var(--ac);border-color:var(--ac);color:var(--onac)}
+#rev{width:100%;min-height:48px;padding:6px;font-size:18px;background:var(--ac);border-color:var(--ac);color:var(--onac)}
 #res button:active{background:var(--acs)}
-#cnt{font-size:21px;margin-bottom:4px}#cnt b{font-size:27px}
+#cnt{font-size:18px;margin-bottom:2px}#cnt b{font-size:23px}
 #toast{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:18px;z-index:9}#toast.on{opacity:1}
-dialog{border:1px solid var(--ln);border-radius:14px;background:var(--s);color:var(--ink);max-width:min(94vw,460px);padding:20px;font-size:20px}
+dialog{border:1px solid var(--ln);border-radius:14px;background:var(--s);color:var(--ink);max-width:min(94vw,460px);padding:18px;font-size:18px}
 dialog::backdrop{background:#0008}
 #dbtn{display:grid;gap:10px;margin-top:12px}
 #rvl{display:grid;gap:6px;max-height:60vh;overflow:auto;margin:10px 0}
@@ -52,39 +52,47 @@ dialog::backdrop{background:#0008}
 #vrl{display:grid;gap:10px;max-height:62vh;overflow:auto;margin:10px 0}
 .vi{border:1px solid var(--ln);border-radius:12px;padding:10px;display:grid;gap:6px}.vi small{color:var(--mut)}.vi label{display:flex;gap:10px;align-items:center}.vi input{width:24px;height:24px}
 .vrb{display:flex;gap:8px}.vrb button{flex:1}#vrc{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+body.mats header,body.mats main,body.mats aside{display:none}#mat{display:none}body.mats #mat{display:block}
+#mat{padding:calc(20px + env(safe-area-inset-top)) 16px 20px;max-width:560px;margin:0 auto}#mat h1{font-size:24px;margin:0 0 14px}
+.mc{display:flex;gap:8px;margin-bottom:10px}.mc .go{flex:1;text-align:left;font-size:20px;min-height:64px;background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}.mc .ed{min-width:56px}#madd{width:100%}
+#ed .st{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0;font-size:26px}#ed .st button{min-width:64px;font-size:24px}#edv{min-width:3.2em;text-align:center;font-weight:700}
 @media(min-width:720px){
  main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
  aside{position:static;border:1px solid var(--ln);border-radius:14px}
  body{padding-bottom:24px} aside h2{display:block;font-size:16px;margin:4px 0 8px}
 }
-</style></head><body>
+</style></head><body class="mats">
 <header>
- <h1>Asistencia</h1>
+ <button id="mt">Materias ▾</button><button id="ref" title="Actualizar lista">↻</button><button id="cfg" title="Ajustes">⚙</button><i class="br"></i>
  <label class="chip"><input type="date" id="fecha" aria-label="Fecha de la clase"><b id="tipo"></b></label>
- <button id="vm">Virtual</button><button id="sync">●</button><button id="ref">↻ Actualizar</button><button id="cfg" title="Ajustes">⚙</button>
+ <button id="vm">Virtual</button>
 </header>
 <main>
  <section>
   <div id="virt" hidden><label class="up">📷 Elegir capturas<input id="fi" type="file" accept="image/*" multiple hidden></label><button id="leer" disabled>Leer capturas</button><span id="vst" class="hint"></span></div>
   <div class="row">
    <input id="q" type="search" placeholder="Nombre, apellido o código" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
-   <div class="plus"><button id="menos" aria-label="Quitar uno">−</button><button id="mas">+1</button><output id="val">×1</output></div>
   </div>
   <div id="res"></div>
  </section>
  <aside><h2>Registrados</h2><div id="cnt"></div><ul id="st"></ul><button id="rev">Revisar y corregir</button></aside>
 </main>
+<div id="mat"><h1>Materias</h1><div id="ml"></div><button id="madd">+ Agregar materia</button></div>
 <div id="toast"></div>
 <dialog id="dlg"><p id="dmsg"></p><div id="dbtn"></div></dialog>
 <dialog id="rv"><strong>Corregir asistencias</strong><div id="rvl"></div><button id="rvx">Cerrar</button></dialog>
+<dialog id="ed"><strong id="edn"></strong><div class="st"><button id="edm">−</button><output id="edv"></output><button id="edp">+</button></div><div class="vrb"><button id="eds">Guardar</button><button id="edq">Cancelar</button></div></dialog>
 <dialog id="vr"><strong>Revisar asistencia virtual</strong><div id="vrl"></div><div class="vrb"><button id="vrc">Registrar</button><button id="vrx">Cancelar</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),LS=localStorage,J=k=>JSON.parse(LS[k]||'null');
 const iso=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-let cfg=J('cfg')||{},S=J('S')||[],log=J('log')||{},q=J('q')||[],val=1,date=iso(),info=null,busy=false;
-const save=()=>{LS.S=JSON.stringify(S);LS.log=JSON.stringify(log);LS.q=JSON.stringify(q)};
+let mats=J('mats')||[],cfg={},S=[],log={},q=[],cur=null,date=iso(),info=null,busy=false;
+if(!mats.length&&J('cfg')){mats=[{id:'m1',name:'Materia 1',url:J('cfg').url||'',key:J('cfg').key||''}];LS.mats=JSON.stringify(mats);
+ ['S','log','q'].forEach(k=>{if(LS[k]!=null){LS[k+':m1']=LS[k];delete LS[k]}})}
+const saveM=()=>{LS.mats=JSON.stringify(mats)};
+const save=()=>{if(!cur)return;LS['S:'+cur]=JSON.stringify(S);LS['log:'+cur]=JSON.stringify(log);LS['q:'+cur]=JSON.stringify(q)};
 async function api(b){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,key:cfg.key})});return r.json()}
 
 /*S*/
@@ -124,8 +132,8 @@ function head(){$('#tipo').textContent=info&&info.estado==='ok'?(info.tipo||'–
 function paint(){
  const L=Object.values(log[date]||{}).sort((a,b)=>b.ts-a.ts);
  $('#st').innerHTML=L.slice(0,4).map(e=>`<li class="${e.st}"><span>${{wait:'…',ok:'✔',off:'⏳',err:'⚠',del:'✖'}[e.st]}</span>${esc(e.name)} <b>×${e.value}</b>${e.msg?`<small>${esc(e.msg)}</small>`:''}</li>`).join('')||'<li class="hint">Aún no hay registros</li>';
- $('#val').textContent='×'+val;{const n=L.filter(e=>e.value>0&&e.st!=='err'&&e.st!=='del').length;$('#cnt').innerHTML=`<b>${n}</b> de ${S.length} presentes`}$('#rev').textContent=`Revisar y corregir (${L.length})`;
- $('#sync').className=q.length?'pend':'';$('#sync').title=q.length?q.length+' pendientes':'Todo sincronizado'}
+ {const n=L.filter(e=>e.value>0&&e.st!=='err'&&e.st!=='del').length;$('#cnt').innerHTML=`<b>${n}</b> de ${S.length} presentes`}$('#rev').textContent=`Revisar y corregir (${L.length})`;
+ $('#ref').className=q.length?'pend':'';$('#ref').textContent='↻'+(q.length?' '+q.length:'')}
 function results(){
  const t=$('#q').value,r=t.trim()?find(t):[],R=$('#res');
  R.innerHTML=r.length?'':`<p class="hint">${t.trim()?'Sin coincidencias':'Escribe un nombre, apellido o código'}</p>`;
@@ -136,7 +144,7 @@ function enq(s,v,modo){const L=log[date]=log[date]||{},k=s.cod+'|'+s.name;
  q.push({k,date,req:{a:'mark',cod:s.cod,name:s.name,row:s.row,date,value:v,...(modo?{modo}:{})}})}
 function reg(s){
  if(!cfg.url)return setup();
- enq(s,val);val=1;$('#q').value='';results();paint();save();$('#q').focus();pump()}
+ enq(s,1);$('#q').value='';results();paint();save();$('#q').focus();pump()}
 
 async function asegurarFecha(d,auto){
  const r=await api({a:'fecha',date:d}),i=r.info;if(!r.ok){await ask(esc(r.error),[['Entendido',1]]);return false}
@@ -169,16 +177,33 @@ function rv(){
  L.forEach(([k,e])=>{const b=document.createElement('button');b.innerHTML=`<span>${esc(e.name)}</span><b>×${e.value}</b>`;b.onclick=()=>edit(k);R.append(b)});
  if(!L.length)R.innerHTML='<p class="hint">Nada registrado en esta fecha</p>';
  if(!$('#rv').open)$('#rv').showModal()}
-function edit(k){
- const e=log[date][k],n=prompt(`${e.name}: nuevo valor (0 = quitar la asistencia)`,e.value);
- if(n===null||n.trim()===''||isNaN(n))return;
- const v=Math.max(0,Math.floor(+n));e.value=v;e.st='wait';e.ts=Date.now();
- q.push({k,date,req:{a:'mark',cod:e.cod,name:e.name,date,value:v,modo:'reemplazar'}});save();paint();rv();pump()}
+let EK=null,EV=0;
+function edv(){$('#edv').textContent=EV?'×'+EV:'Quitar'}
+function edit(k){const e=log[date][k];EK=k;EV=e.value;edv();$('#edn').textContent=e.name;$('#ed').showModal()}
+const setup=()=>editMat(cur);
+function showMats(){
+ document.body.className='mats';const R=$('#ml');R.innerHTML='';
+ mats.forEach(m=>{const d=document.createElement('div');d.className='mc';
+  d.innerHTML=`<button class="go">${esc(m.name)}${m.url?'':' <small>(sin configurar)</small>'}</button><button class="ed" aria-label="Editar">✎</button>`;
+  d.children[0].onclick=()=>openMat(m.id);d.children[1].onclick=()=>editMat(m.id);R.append(d)});
+ if(!mats.length)R.innerHTML='<p class="hint">Agrega tu primera materia</p>'}
+function openMat(id){
+ const m=mats.find(x=>x.id===id);if(!m)return;if(!m.url)return editMat(id,true);
+ cur=id;cfg={url:m.url,key:m.key};S=J('S:'+id)||[];log=J('log:'+id)||{};q=J('q:'+id)||[];busy=false;
+ date=iso();$('#fecha').value=date;info=null;virt=false;$('#virt').hidden=true;$('#vm').classList.remove('on');caps=[];VI=[];
+ $('#mt').textContent=m.name+' ▾';document.body.className='';head();paint();results();init();pump()}
+async function editMat(id,direct){
+ const m=mats.find(x=>x.id===id);if(!m)return;
+ if(!direct){const c=await ask(`<b>${esc(m.name)}</b>`,[['Editar nombre, URL y clave','e'],['Eliminar materia','d'],['Cancelar',null]]);
+  if(c==='d'){if(await ask(`¿Quitar <b>${esc(m.name)}</b> de la app? La hoja no se borra.`,[['Quitar','y'],['Cancelar',null]])){
+    mats=mats.filter(x=>x!==m);['S','log','q'].forEach(k=>delete LS[k+':'+id]);saveM();if(cur===id)cur=null;showMats()}return}
+  if(c!=='e')return}
+ const n=prompt('Nombre de la materia',m.name);if(n===null)return;
+ const u=prompt('URL de la aplicación web (termina en /exec)',m.url||'');if(u===null)return;
+ const k=prompt('Clave secreta',m.key||'');if(k===null)return;
+ m.name=n.trim()||m.name;m.url=u.trim();m.key=k.trim();saveM();
+ if(cur===id&&!document.body.className){cfg={url:m.url,key:m.key};$('#mt').textContent=m.name+' ▾';init(true)}else showMats()}
 
-function setup(){
- const u=prompt('Pega la URL de la aplicación web (termina en /exec)',cfg.url||'');if(!u)return;
- const k=prompt('Clave secreta (la misma del script)',cfg.key||'');if(k===null)return;
- cfg={url:u.trim(),key:k.trim()};LS.cfg=JSON.stringify(cfg);init()}
 let last=0;
 async function init(manual,quiet){
  if(!cfg.url)return quiet?0:setup();
@@ -220,12 +245,16 @@ $('#vrc').onclick=()=>{const u=new Map();VI.forEach(x=>{if(x.on&&x.sel)u.set(x.s
  u.forEach(s=>enq(s,1,'omitir'));$('#vr').close();caps=[];$('#fi').value='';capUI();paint();save();pump()};
 $('#q').addEventListener('input',results);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find($('#q').value);if(r.length===1)reg(r[0])}});
-$('#mas').onclick=()=>{val=Math.min(val+1,9);paint()};$('#menos').onclick=()=>{val=Math.max(val-1,1);paint()};
-document.querySelectorAll('.plus button,#res').forEach(x=>x.addEventListener('pointerdown',e=>e.preventDefault()));
+$('#mt').onclick=()=>{if(busy){toast('Enviando registros… espera un momento');return}showMats()};
+$('#madd').onclick=()=>{const m={id:'m'+Date.now(),name:'Materia '+(mats.length+1),url:'',key:''};mats.push(m);saveM();editMat(m.id,true)};
+$('#edm').onclick=()=>{EV=Math.max(0,EV-1);edv()};$('#edp').onclick=()=>{EV=Math.min(9,EV+1);edv()};$('#edq').onclick=()=>$('#ed').close();
+$('#eds').onclick=()=>{const e=log[date][EK];$('#ed').close();if(EV===e.value)return;
+ e.value=EV;e.st='wait';e.ts=Date.now();q.push({k:EK,date,req:{a:'mark',cod:e.cod,name:e.name,date,value:EV,modo:'reemplazar'}});save();paint();rv();pump()};
+document.querySelectorAll('#res').forEach(x=>x.addEventListener('pointerdown',e=>e.preventDefault()));
 $('#fecha').value=date;$('#fecha').onchange=async e=>{date=e.target.value||iso();info=null;head();paint();try{await asegurarFecha(date)}catch(x){}};
-$('#rev').onclick=rv;$('#rvx').onclick=()=>$('#rv').close();$('#cfg').onclick=setup;$('#ref').onclick=()=>init(true);$('#sync').onclick=pump;
+$('#rev').onclick=rv;$('#rvx').onclick=()=>$('#rv').close();$('#cfg').onclick=()=>editMat(cur);$('#ref').onclick=()=>{pump();init(true)};
 addEventListener('online',pump);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>30000)init(false,true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur&&!document.body.className&&Date.now()-last>30000)init(false,true)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-paint();results();init();pump();
+showMats();
 </script></body></html>
