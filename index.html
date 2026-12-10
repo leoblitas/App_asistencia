@@ -46,6 +46,12 @@ dialog::backdrop{background:#0008}
 #dbtn{display:grid;gap:10px;margin-top:12px}
 #rvl{display:grid;gap:6px;max-height:60vh;overflow:auto;margin:10px 0}
 #rvl button{display:flex;justify-content:space-between}
+#vm.on{background:var(--ac);color:var(--onac)}
+#virt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}#virt[hidden]{display:none}
+.up{border:1px solid var(--ln);background:var(--s);border-radius:12px;padding:12px 18px;min-height:58px;display:inline-flex;align-items:center;cursor:pointer}
+#vrl{display:grid;gap:10px;max-height:62vh;overflow:auto;margin:10px 0}
+.vi{border:1px solid var(--ln);border-radius:12px;padding:10px;display:grid;gap:6px}.vi small{color:var(--mut)}.vi label{display:flex;gap:10px;align-items:center}.vi input{width:24px;height:24px}
+.vrb{display:flex;gap:8px}.vrb button{flex:1}#vrc{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 @media(min-width:720px){
  main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
  aside{position:static;border:1px solid var(--ln);border-radius:14px}
@@ -55,10 +61,11 @@ dialog::backdrop{background:#0008}
 <header>
  <h1>Asistencia</h1>
  <label class="chip"><input type="date" id="fecha" aria-label="Fecha de la clase"><b id="tipo"></b></label>
- <button id="sync">●</button><button id="ref">↻ Actualizar</button><button id="cfg" title="Ajustes">⚙</button>
+ <button id="vm">Virtual</button><button id="sync">●</button><button id="ref">↻ Actualizar</button><button id="cfg" title="Ajustes">⚙</button>
 </header>
 <main>
  <section>
+  <div id="virt" hidden><label class="up">📷 Elegir capturas<input id="fi" type="file" accept="image/*" multiple hidden></label><button id="leer" disabled>Leer capturas</button><span id="vst" class="hint"></span></div>
   <div class="row">
    <input id="q" type="search" placeholder="Nombre, apellido o código" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
    <div class="plus"><button id="menos" aria-label="Quitar uno">−</button><button id="mas">+1</button><output id="val">×1</output></div>
@@ -70,6 +77,7 @@ dialog::backdrop{background:#0008}
 <div id="toast"></div>
 <dialog id="dlg"><p id="dmsg"></p><div id="dbtn"></div></dialog>
 <dialog id="rv"><strong>Corregir asistencias</strong><div id="rvl"></div><button id="rvx">Cerrar</button></dialog>
+<dialog id="vr"><strong>Revisar asistencia virtual</strong><div id="vrl"></div><div class="vrb"><button id="vrc">Registrar</button><button id="vrx">Cancelar</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),LS=localStorage,J=k=>JSON.parse(LS[k]||'null');
 const iso=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -98,6 +106,14 @@ function find(txt){
   const ws=N(s.name).split(' ');let n=0;
   for(const x of qs){const b=Math.max(...ws.map(w=>tok(x,w)));if(!b){n=0;break}n+=b}
   return[Math.max(c,n),i,s]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,8).map(x=>x[2])}
+const eq=(a,b)=>a==b||(a.length>=4&&dl(a,b)<=(a.length>=7?2:1))||(a.length>=3&&fon(a)==fon(b));
+function mk(m){
+ const tx=N(m.texto||''),ac=N(m.cuenta||''),cm=String(m.cuenta||'').match(/^\s*(\d+)\b/);
+ const sc=S.map(s=>{const W=N(s.name).split(' ').filter(Boolean);let b=0;
+  for(const t of[tx,ac]){const T=t.split(' '),k=W.filter(w=>T.some(x=>eq(w,x))).length;b=Math.max(b,k/W.length*100+k)}
+  if(cm&&String(s.cod)===cm[1])b+=40;return[b,s]}).sort((a,b)=>b[0]-a[0]);
+ const a=sc[0]||[0],b=sc[1]||[0],sure=a[0]>=102&&a[0]-b[0]>=15;
+ return{m,opts:sc.filter(x=>x[0]>=51).slice(0,3).map(x=>x[1]),sel:sure?a[1]:null,on:sure}}
 /*E*/
 
 function ask(msg,btns){return new Promise(res=>{const d=$('#dlg');$('#dmsg').innerHTML=msg;const b=$('#dbtn');b.innerHTML='';
@@ -115,19 +131,19 @@ function results(){
  R.innerHTML=r.length?'':`<p class="hint">${t.trim()?'Sin coincidencias':'Escribe un nombre, apellido o código'}</p>`;
  r.forEach(s=>{const b=document.createElement('button');b.innerHTML=`<i>${esc(s.cod)}</i>${esc(s.name)}`;b.onclick=()=>reg(s);R.append(b)})}
 
+function enq(s,v,modo){const L=log[date]=log[date]||{},k=s.cod+'|'+s.name;
+ L[k]={cod:s.cod,name:s.name,value:v,st:'wait',ts:Date.now()};
+ q.push({k,date,req:{a:'mark',cod:s.cod,name:s.name,row:s.row,date,value:v,...(modo?{modo}:{})}})}
 function reg(s){
  if(!cfg.url)return setup();
- const L=log[date]=log[date]||{},k=s.cod+'|'+s.name;
- L[k]={cod:s.cod,name:s.name,value:val,st:'wait',ts:Date.now()};
- q.push({k,date,req:{a:'mark',cod:s.cod,name:s.name,row:s.row,date,value:val}});
- val=1;$('#q').value='';results();paint();save();$('#q').focus();pump()}
+ enq(s,val);val=1;$('#q').value='';results();paint();save();$('#q').focus();pump()}
 
-async function asegurarFecha(d){
+async function asegurarFecha(d,auto){
  const r=await api({a:'fecha',date:d}),i=r.info;if(!r.ok){await ask(esc(r.error),[['Entendido',1]]);return false}
  if(i.estado==='ok'){if(d===date){info=i;head()}return true}
  const [,m,dd]=d.split('-').map(Number);
  if(i.estado==='sinMes'){await ask(`La hoja no tiene bloque de <b>${MES[m-1]}</b>. Elige otra fecha.`,[['Entendido',1]]);return false}
- const t=await ask(`El día <b>${dd} de ${MES[m-1]}</b> no está en la hoja. Se escribirá en la primera columna libre del mes. ¿Cómo fue la clase?`,[['Presencial (P)','P'],['Virtual (V)','V'],['Cancelar',null]]);
+ const t=auto||await ask(`El día <b>${dd} de ${MES[m-1]}</b> no está en la hoja. Se escribirá en la primera columna libre del mes. ¿Cómo fue la clase?`,[['Presencial (P)','P'],['Virtual (V)','V'],['Cancelar',null]]);
  if(!t)return false;
  const c=await api({a:'crear',date:d,tipo:t});if(!c.ok){await ask(esc(c.error),[['Entendido',1]]);return false}
  if(d===date){info=c.info;head()}return true}
@@ -174,6 +190,34 @@ async function init(manual,quiet){
   if(!quiet)await ask('No se pudo leer la hoja: '+esc(e.message||e),[['Entendido',1]])}}
 function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(x.t);x.t=setTimeout(()=>x.classList.remove('on'),2800)}
 
+let virt=false,caps=[],VI=[];
+function capUI(){$('#vst').textContent=caps.length?caps.length+' captura(s) listas':'';$('#leer').disabled=!caps.length}
+async function prep(f){const u=URL.createObjectURL(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u});
+ const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.85).split(',')[1]}
+async function leerCaps(){
+ const b=$('#leer');b.disabled=true;const all=[];let n=0;
+ try{for(const c of caps){$('#vst').textContent=`Leyendo ${++n} de ${caps.length}…`;const r=await api({a:'captura',img:c.img,mime:'image/jpeg'});if(!r.ok)throw Error(r.error);all.push(...r.mensajes)}}
+ catch(e){$('#vst').textContent='Error: '+(e.message||e);b.disabled=false;return}
+ capUI();const seen=new Set();VI=[];
+ for(const m of all){const k=N((m.cuenta||'')+' '+(m.texto||''));if(!k||seen.has(k))continue;seen.add(k);VI.push(mk(m))}
+ if(!VI.length){$('#vst').textContent='No se detectaron mensajes';return}
+ vrr();$('#vr').showModal()}
+function vrr(){
+ const R=$('#vrl');R.innerHTML='';
+ VI.forEach(x=>{const d=document.createElement('div');d.className='vi';
+  const t=`<small>«${esc(x.m.texto||'')}»${x.m.cuenta?' · '+esc(x.m.cuenta):''}</small>`;
+  if(x.sel){d.innerHTML=`<label><input type="checkbox" ${x.on?'checked':''}><b>${esc(x.sel.name)}</b></label>${t}`;d.querySelector('input').onchange=e=>{x.on=e.target.checked;vrr()}}
+  else{d.innerHTML=t;x.opts.forEach(s=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{x.sel=s;x.on=true;vrr()};d.append(b)});
+   const o=document.createElement('button');o.textContent='Buscar…';
+   o.onclick=async()=>{const r=find(prompt('Nombre o código')||'');if(!r.length)return;const c=r.length===1?r[0]:await ask('Elige:',r.slice(0,5).map(s=>[s.name,s]));if(c){x.sel=c;x.on=true;vrr()}};d.append(o)}
+  R.append(d)});
+ $('#vrc').textContent='Registrar '+new Set(VI.filter(x=>x.on&&x.sel).map(x=>x.sel.cod+'|'+x.sel.name)).size}
+$('#vm').onclick=()=>{virt=!virt;$('#virt').hidden=!virt;$('#vm').classList.toggle('on',virt);if(virt&&cfg.url)asegurarFecha(date,'V').catch(()=>{})};
+$('#fi').onchange=async e=>{caps=[];$('#vst').textContent='Preparando…';for(const f of e.target.files)caps.push({img:await prep(f)});capUI()};
+$('#leer').onclick=leerCaps;$('#vrx').onclick=()=>$('#vr').close();
+$('#vrc').onclick=()=>{const u=new Map();VI.forEach(x=>{if(x.on&&x.sel)u.set(x.sel.cod+'|'+x.sel.name,x.sel)});
+ u.forEach(s=>enq(s,1,'omitir'));$('#vr').close();caps=[];$('#fi').value='';capUI();paint();save();pump()};
 $('#q').addEventListener('input',results);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find($('#q').value);if(r.length===1)reg(r[0])}});
 $('#mas').onclick=()=>{val=Math.min(val+1,9);paint()};$('#menos').onclick=()=>{val=Math.max(val-1,1);paint()};
