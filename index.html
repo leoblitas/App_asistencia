@@ -57,6 +57,11 @@ body.mats header,body.mats main,body.mats aside{display:none}#mat{display:none}b
 .mc{display:flex;gap:8px;margin-bottom:10px}.mc .go{flex:1;text-align:left;font-size:20px;min-height:64px;background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}.mc .ed{min-width:56px}#madd{width:100%}
 #ed .st{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0;font-size:26px}#ed .st button{min-width:64px;font-size:24px}#edv{min-width:3.2em;text-align:center;font-weight:700}
 .bt{display:flex;gap:8px}#hoja{min-height:48px;font-size:18px;padding:6px 14px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}#mat h1{margin:0}
+.fr{display:flex;gap:8px;margin:10px 0}#fm,#fy{font-size:18px;padding:8px;border-radius:10px;border:1px solid var(--ln);background:var(--s);color:var(--ink)}#fy{width:6em}
+#fw,#fp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#fw button.on{background:var(--ac);border-color:var(--ac)}#fp label{border:1px solid var(--ln);border-radius:10px;padding:6px 10px;display:flex;gap:6px;align-items:center}
+#fc{background:var(--ac);border-color:var(--ac);color:var(--onac)}#fd{max-height:90vh;overflow:auto}
+#res em{margin-left:auto;font-style:normal;color:var(--mut);font-size:.8em}
 @media(min-width:720px){
  main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
  aside{position:static;border:1px solid var(--ln);border-radius:14px}
@@ -66,7 +71,7 @@ body.mats header,body.mats main,body.mats aside{display:none}#mat{display:none}b
 <header>
  <button id="mt">Materias ▾</button><button id="ref" title="Actualizar lista">↻</button><button id="cfg" title="Ajustes">⚙</button><i class="br"></i>
  <label class="chip"><input type="date" id="fecha" aria-label="Fecha de la clase"><b id="tipo"></b></label>
- <button id="vm">Virtual</button>
+ <button id="vm">Modo: Normal</button>
 </header>
 <main>
  <section>
@@ -78,11 +83,12 @@ body.mats header,body.mats main,body.mats aside{display:none}#mat{display:none}b
  </section>
  <aside><h2>Registrados</h2><div id="cnt"></div><ul id="st"></ul><div class="bt"><button id="rev">Revisar y corregir</button><button id="hoja">📄 Hoja</button></div></aside>
 </main>
-<div id="mat"><h1>Materias</h1><div id="ml"></div><button id="madd">+ Agregar materia</button></div>
+<div id="mat"><div class="mh"><h1>Materias</h1><span><button id="zm">A−</button> <button id="zp">A+</button></span></div><div id="ml"></div><button id="madd">+ Agregar materia</button></div>
 <div id="toast"></div>
 <dialog id="dlg"><p id="dmsg"></p><div id="dbtn"></div></dialog>
 <dialog id="rv"><strong>Corregir asistencias</strong><div id="rvl"></div><button id="rvx">Cerrar</button></dialog>
 <dialog id="ed"><strong id="edn"></strong><div class="st"><button id="edm">−</button><output id="edv"></output><button id="edp">+</button></div><div class="vrb"><button id="eds">Guardar</button><button id="edq">Cancelar</button></div></dialog>
+<dialog id="fd"><strong>Crear fechas del mes</strong><div class="fr"><select id="fm"></select><input id="fy" type="number"></div><p class="hint">Toca cada día: P (presencial), V (virtual) o ninguno.</p><div id="fw"></div><div id="fp"></div><div class="vrb"><button id="fc">Crear</button><button id="fx">Cancelar</button></div></dialog>
 <dialog id="vr"><strong>Revisar asistencia virtual</strong><div id="vrl"></div><div class="vrb"><button id="vrc">Registrar</button><button id="vrx">Cancelar</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s),LS=localStorage,J=k=>JSON.parse(LS[k]||'null');
@@ -138,7 +144,7 @@ function paint(){
 function results(){
  const t=$('#q').value,r=t.trim()?find(t):[],R=$('#res');
  R.innerHTML=r.length?'':`<p class="hint">${t.trim()?'Sin coincidencias':'Escribe un nombre, apellido o código'}</p>`;
- r.forEach(s=>{const b=document.createElement('button');b.innerHTML=`<i>${esc(s.cod)}</i>${esc(s.name)}`;b.onclick=()=>reg(s);R.append(b)})}
+ r.forEach(s=>{const b=document.createElement('button');b.innerHTML=`<i>${esc(s.cod)}</i>${esc(s.name)}${s.pct!=null?`<em${s.pct<50?' style="color:var(--err)"':''}>${s.pct}%</em>`:''}`;b.onclick=()=>reg(s);R.append(b)})}
 
 function enq(s,v,modo){const L=log[date]=log[date]||{},k=s.cod+'|'+s.name;
  L[k]={cod:s.cod,name:s.name,value:v,st:'wait',ts:Date.now()};
@@ -183,27 +189,27 @@ function edv(){$('#edv').textContent=EV?'×'+EV:'Quitar'}
 function edit(k){const e=log[date][k];EK=k;EV=e.value;edv();$('#edn').textContent=e.name;$('#ed').showModal()}
 const setup=()=>editMat(cur);
 function showMats(){
- document.body.className='mats';const R=$('#ml');R.innerHTML='';
+ document.body.className='mats';tema(null);const R=$('#ml');R.innerHTML='';
  mats.forEach(m=>{const d=document.createElement('div');d.className='mc';
-  d.innerHTML=`<button class="go">${esc(m.name)}${m.url?'':' <small>(sin configurar)</small>'}</button><button class="ed" aria-label="Editar">✎</button>`;
+  d.innerHTML=`<button class="go" style="background:${COL[m.col||0][1]};border-color:${COL[m.col||0][1]}">${esc(m.name)}${m.url?'':' <small>(sin configurar)</small>'}</button><button class="ed" aria-label="Editar">✎</button>`;
   d.children[0].onclick=()=>openMat(m.id);d.children[1].onclick=()=>editMat(m.id);R.append(d)});
  if(!mats.length)R.innerHTML='<p class="hint">Agrega tu primera materia</p>'}
 function openMat(id){
  const m=mats.find(x=>x.id===id);if(!m)return;if(!m.url)return editMat(id,true);
  cur=id;cfg={url:m.url,key:m.key};S=J('S:'+id)||[];log=J('log:'+id)||{};q=J('q:'+id)||[];busy=false;
- date=iso();$('#fecha').value=date;info=null;virt=false;$('#virt').hidden=true;$('#vm').classList.remove('on');caps=[];VI=[];
- $('#mt').textContent=m.name+' ▾';document.body.className='';head();paint();results();init();pump()}
+ date=iso();$('#fecha').value=date;info=null;modo='n';virt=false;$('#virt').hidden=true;$('#vm').classList.remove('on');$('#vm').textContent='Modo: Normal';caps=[];VI=[];
+ $('#mt').textContent=m.name+' ▾';tema(m);document.body.className='';head();paint();results();init();pump()}
 async function editMat(id,direct){
  const m=mats.find(x=>x.id===id);if(!m)return;
- if(!direct){const c=await ask(`<b>${esc(m.name)}</b>`,[['Editar nombre, URL y clave','e'],['Eliminar materia','d'],['Cancelar',null]]);
+ if(!direct){const c=await ask(`<b>${esc(m.name)}</b>`,[['Editar nombre, URL y clave','e'],...(cur===id&&!document.body.className?[['Crear fechas del mes','f'],['PDF de la lista del día (a Drive)','p']]:[]),['Eliminar materia','d'],['Cancelar',null]]);
   if(c==='d'){if(await ask(`¿Quitar <b>${esc(m.name)}</b> de la app? La hoja no se borra.`,[['Quitar','y'],['Cancelar',null]])){
     mats=mats.filter(x=>x!==m);['S','log','q'].forEach(k=>delete LS[k+':'+id]);saveM();if(cur===id)cur=null;showMats()}return}
-  if(c!=='e')return}
+  if(c==='f')return crearFechas();if(c==='p')return hacerPdf();if(c!=='e')return}
  const n=prompt('Nombre de la materia',m.name);if(n===null)return;
  const u=prompt('URL de la aplicación web (termina en /exec)',m.url||'');if(u===null)return;
  const k=prompt('Clave secreta',m.key||'');if(k===null)return;
- m.name=n.trim()||m.name;m.url=u.trim();m.key=k.trim();saveM();
- if(cur===id&&!document.body.className){cfg={url:m.url,key:m.key};$('#mt').textContent=m.name+' ▾';init(true)}else showMats()}
+ const cc=await ask('Color de la materia',COL.map((c,i)=>[c[0],i]));m.col=cc==null?(m.col||0):cc;m.name=n.trim()||m.name;m.url=u.trim();m.key=k.trim();saveM();
+ if(cur===id&&!document.body.className){cfg={url:m.url,key:m.key};$('#mt').textContent=m.name+' ▾';tema(m);init(true)}else showMats()}
 
 let last=0;
 async function init(manual,quiet){
@@ -223,7 +229,7 @@ async function prep(f){const u=URL.createObjectURL(f),im=new Image();await new P
  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.85).split(',')[1]}
 async function leerCaps(){
  const b=$('#leer');b.disabled=true;const all=[];let n=0;
- try{for(const c of caps){$('#vst').textContent=`Leyendo ${++n} de ${caps.length}…`;const r=await api({a:'captura',img:c.img,mime:'image/jpeg'});if(!r.ok)throw Error(r.error);all.push(...r.mensajes)}}
+ try{for(const c of caps){$('#vst').textContent=`Leyendo ${++n} de ${caps.length}…`;const r=await api({a:'captura',img:c.img,mime:'image/jpeg',modo});if(!r.ok)throw Error(r.error);all.push(...r.mensajes)}}
  catch(e){$('#vst').textContent='Error: '+(e.message||e);b.disabled=false;return}
  capUI();const seen=new Set();VI=[];
  for(const m of all){const k=N((m.cuenta||'')+' '+(m.texto||''));if(!k||seen.has(k))continue;seen.add(k);VI.push(mk(m))}
@@ -239,7 +245,7 @@ function vrr(){
    o.onclick=async()=>{const r=find(prompt('Nombre o código')||'');if(!r.length)return;const c=r.length===1?r[0]:await ask('Elige:',r.slice(0,5).map(s=>[s.name,s]));if(c){x.sel=c;x.on=true;vrr()}};d.append(o)}
   R.append(d)});
  $('#vrc').textContent='Registrar '+new Set(VI.filter(x=>x.on&&x.sel).map(x=>x.sel.cod+'|'+x.sel.name)).size}
-$('#vm').onclick=()=>{virt=!virt;$('#virt').hidden=!virt;$('#vm').classList.toggle('on',virt);if(virt&&cfg.url)asegurarFecha(date,'V').catch(()=>{})};
+$('#vm').onclick=async()=>{const c=await ask('Modo de registro',[['Normal','n'],['Virtual (chat de Meet)','v'],['Papel (foto de lista)','p']]);if(c)setModo(c)};
 $('#fi').onchange=async e=>{caps=[];$('#vst').textContent='Preparando…';for(const f of e.target.files)caps.push({img:await prep(f)});capUI()};
 $('#leer').onclick=leerCaps;$('#vrx').onclick=()=>$('#vr').close();
 $('#vrc').onclick=()=>{const u=new Map();VI.forEach(x=>{if(x.on&&x.sel)u.set(x.sel.cod+'|'+x.sel.name,x.sel)});
@@ -248,6 +254,33 @@ $('#q').addEventListener('input',results);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=find($('#q').value);if(r.length===1)reg(r[0])}});
 $('#mt').onclick=()=>{if(busy){toast('Enviando registros… espera un momento');return}showMats()};
 $('#madd').onclick=()=>{const m={id:'m'+Date.now(),name:'Materia '+(mats.length+1),url:'',key:''};mats.push(m);saveM();editMat(m.id,true)};
+const COL=[['Menta y azul','#b5e2d3','#dbe5fb'],['Durazno','#f7d2b3','#fde8d7'],['Rosa','#f6c6d3','#fbe1e8'],['Lila','#d7c8f2','#ebe3fa'],['Amarillo','#f6e7a8','#fbf3d0'],['Celeste','#b9dcf2','#dcedf9']];
+function tema(m){const c=COL[(m&&m.col)||0],r=document.documentElement.style;r.setProperty('--ac',c[1]);r.setProperty('--hd',c[2]);r.setProperty('--acs',c[2]);document.querySelector('meta[name=theme-color]').content=c[2]}
+let modo='n',Z=+LS.z||1;document.body.style.zoom=Z;
+function setModo(c){modo=c;virt=c!=='n';$('#virt').hidden=!virt;$('#vm').textContent='Modo: '+{n:'Normal',v:'Virtual',p:'Papel'}[c];$('#vm').classList.toggle('on',virt);caps=[];VI=[];capUI();
+ if(virt&&cfg.url)asegurarFecha(date,c==='p'?'P':'V').catch(()=>{})}
+$('#zm').onclick=()=>{Z=Math.max(.8,+(Z-.1).toFixed(1));LS.z=Z;document.body.style.zoom=Z};$('#zp').onclick=()=>{Z=Math.min(1.5,+(Z+.1).toFixed(1));LS.z=Z;document.body.style.zoom=Z};
+function ext(u){/; wv\)/.test(navigator.userAgent)?location.href=u:window.open(u,'_blank')}
+async function hacerPdf(){
+ if(busy||q.length){toast('Espera: hay registros por enviar');return}
+ const m=mats.find(x=>x.id===cur);toast('Generando PDF…');
+ try{const r=await api({a:'pdf',date,materia:m.name});if(!r.ok)throw Error(r.error);
+  if(await ask('PDF guardado en tu Drive (carpeta Asistencias PDF).',[['Abrir','o'],['Cerrar',null]]))ext(r.url)}
+ catch(e){await ask('No se pudo crear el PDF: '+esc(e.message||e),[['Entendido',1]])}}
+const DN=['Lu','Ma','Mi','Ju','Vi','Sa'],MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+let WD=[],FX=new Set();
+function fdates(){const y=+$('#fy').value,m=+$('#fm').value,n=new Date(y,m,0).getDate(),r=[];
+ for(let d=1;d<=n;d++){const w=new Date(y,m-1,d).getDay();if(w>=1&&w<=6&&WD[w-1])r.push({d,tipo:WD[w-1]})}return r}
+function fpaint(){
+ $('#fw').innerHTML='';DN.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n+(WD[i]?' '+WD[i]:'');b.className=WD[i]?'on':'';b.onclick=()=>{WD[i]=WD[i]===''?'P':WD[i]==='P'?'V':'';fpaint()};$('#fw').append(b)});
+ const L=fdates();$('#fp').innerHTML='';
+ L.forEach(x=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${FX.has(x.d)?'':'checked'}> ${x.d} ${x.tipo}`;l.firstChild.onchange=e=>{e.target.checked?FX.delete(x.d):FX.add(x.d);fpaint()};$('#fp').append(l)});
+ $('#fc').textContent='Crear '+L.filter(z=>!FX.has(z.d)).length}
+function crearFechas(){const n=new Date();$('#fm').innerHTML=MN.map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');$('#fm').value=n.getMonth()+1;$('#fy').value=n.getFullYear();WD=['','','','','',''];FX=new Set();fpaint();$('#fd').showModal()}
+$('#fm').onchange=$('#fy').onchange=()=>{FX=new Set();fpaint()};$('#fx').onclick=()=>$('#fd').close();
+$('#fc').onclick=async()=>{const dias=fdates().filter(z=>!FX.has(z.d));if(!dias.length)return;$('#fd').close();
+ try{const r=await api({a:'fechas',mes:+$('#fm').value,dias});toast(r.ok?`Fechas creadas: ${r.creadas}${r.sinEspacio?' · sin espacio: '+r.sinEspacio:''}`:r.error);
+  api({a:'fecha',date}).then(x=>{if(x.ok){info=x.info;head()}})}catch(e){toast('Sin conexión')}};
 function abrirHoja(){
  const m=mats.find(x=>x.id===cur),u=m&&m.hoja;
  if(!u){toast('Actualiza Code.gs y toca ↻ para habilitar este botón');return}
